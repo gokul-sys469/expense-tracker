@@ -108,3 +108,32 @@ button:hover {
 .delete:hover {
   background: #f9e3dc;
 }
+
+#error {
+  color: #b4472f;
+  font-size: 13px;
+  margin: -10px 0 14px;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.empty {
+  text-align: center;
+  color: #8a8270;
+  padding: 20px 0;
+}
+
+@media (max-width: 480px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .total-box h2 {
+    font-size: 26px;
+  }
+}

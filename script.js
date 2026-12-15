@@ -5,6 +5,10 @@ const totalEl = document.getElementById("total");
 const titleInput = document.getElementById("title");
 const amountInput = document.getElementById("amount");
 const categoryInput = document.getElementById("category");
+const filterInput = document.getElementById("filter");
+const errorMsg = document.getElementById("error");
+
+filterInput.addEventListener("change", render);
 
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
@@ -27,7 +31,16 @@ function formatMoney(num) {
 function render() {
   list.innerHTML = "";
 
-  expenses.forEach(function (exp) {
+  const selected = filterInput.value;
+  const shown = expenses.filter(function (exp) {
+    return selected === "All" || exp.category === selected;
+  });
+
+  if (shown.length === 0) {
+    list.innerHTML = '<p class="empty">No expenses yet.</p>';
+  }
+
+  shown.forEach(function (exp) {
     const li = document.createElement("li");
     li.innerHTML = `
       <div>
@@ -47,8 +60,9 @@ function render() {
     list.appendChild(li);
   });
 
+  // total follows the filter so you can see how much went on one category
   let total = 0;
-  for (const exp of expenses) {
+  for (const exp of shown) {
     total += exp.amount;
   }
   totalEl.textContent = formatMoney(total);
@@ -57,10 +71,20 @@ function render() {
 form.addEventListener("submit", function (e) {
   e.preventDefault();
 
+  const title = titleInput.value.trim();
+  const amount = parseFloat(amountInput.value);
+
+  // was adding NaN rows before when amount was empty
+  if (title === "" || isNaN(amount) || amount <= 0) {
+    errorMsg.textContent = "Please enter a name and an amount above 0.";
+    return;
+  }
+  errorMsg.textContent = "";
+
   const expense = {
     id: Date.now(),
-    title: titleInput.value,
-    amount: parseFloat(amountInput.value),
+    title: title,
+    amount: amount,
     category: categoryInput.value,
     date: new Date().toISOString().slice(0, 10)
   };
