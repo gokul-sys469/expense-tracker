@@ -91,3 +91,20 @@ button:hover {
   color: #8a8270;
   font-size: 12px;
 }
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.delete {
+  background: none;
+  color: #b4472f;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+
+.delete:hover {
+  background: #f9e3dc;
+}
