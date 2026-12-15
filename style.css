@@ -69,3 +69,25 @@ button {
 button:hover {
   background: #c97733;
 }
+
+#list {
+  list-style: none;
+}
+
+#list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-left: 4px solid #1f5f4a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+#list small {
+  display: block;
+  color: #8a8270;
+  font-size: 12px;
+}
