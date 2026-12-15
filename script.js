@@ -82,7 +82,8 @@ form.addEventListener("submit", function (e) {
   errorMsg.textContent = "";
 
   const expense = {
-    id: Date.now(),
+    // Date.now() alone can repeat if two get added really fast
+    id: Date.now() + Math.random(),
     title: title,
     amount: amount,
     category: categoryInput.value,
